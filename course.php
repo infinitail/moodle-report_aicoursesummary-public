@@ -4,6 +4,7 @@ require_once __DIR__.'/../../config.php';
 require_once __DIR__.'/lib.php';
 require_once __DIR__.'/classes/course_quiz.php';
 require_once __DIR__.'/classes/summary.php';
+require_once __DIR__.'/classes/ai_provider_guard.php';
 
 //use report_aicoursesummary\summary;
 
@@ -15,11 +16,10 @@ $course = get_course($courseid);
 $coursecontext = context_course::instance($course->id);
 require_capability('report/aicoursesummary:viewall', $coursecontext);
 
-// Check AI instance is configured
-$provider = new \aiprovider_openai\provider;
-if (! $provider->is_provider_configured()) {
+// Check that at least one enabled provider supports generate_text.
+if (! \report_aicoursesummary\ai_provider_guard::has_enabled_generate_text_provider()) {
     throw new moodle_exception('providernotconfigured', 'report_aicoursesummary',
-        null, 'OpenAI', 'You should setup AI provider plugin module.');
+    null, 'text generation', 'You should setup AI provider plugin module.');
 }
 
 $summary_class = new \report_aicoursesummary\summary;

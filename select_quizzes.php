@@ -12,15 +12,6 @@ $course = get_course($courseid);
 $coursecontext = context_course::instance($course->id);
 require_capability('report/aicoursesummary:manage', $coursecontext);
 
-// Check AI instance is configured
-/*
-$provider = new \aiprovider_openai\provider;
-if (! $provider->is_provider_configured()) {
-    throw new moodle_exception('providernotconfigured', 'report_aicoursesummary',
-        null, 'OpenAI', 'You should setup AI provider plugin module.');
-}
-*/
-
 $html = '';
 
 // Generate breadcrumbs

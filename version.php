@@ -23,13 +23,8 @@
 
 defined('MOODLE_INTERNAL') || die;
 
-$plugin->version    = 2024102722;
+$plugin->version    = 2026041800;
 $plugin->requires   = 2024100700;               // min version 4.5.0
 $plugin->component  = 'report_aicoursesummary';
 $plugin->maturity   = MATURITY_ALPHA;
 $plugin->release    = 'alpha-version';
-
-$plugin->dependencies = [
-    //'aiprovider_azureai' => 2024100700,
-    'aiprovider_openai'  => 2024100700,
-];
